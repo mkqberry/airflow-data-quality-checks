@@ -1,0 +1,25 @@
+# Single-container Airflow for looking at the DAG in the UI.
+# Build the demo database first: python demo/make_demo_db.py
+# Then: docker compose up, open http://localhost:8080 (user admin, the
+# password is printed in the container log), unpause daily_data_quality.
+services:
+  airflow:
+    image: apache/airflow:2.10.5-python3.11
+    command: standalone
+    # On Linux, set AIRFLOW_UID to your user id so the container can write
+    # the check state into demo/demo.db.
+    user: "${AIRFLOW_UID:-50000}:0"
+    ports:
+      - "8080:8080"
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+      PYTHONPATH: /opt/airflow/repo
+      DQ_SQLITE_PATH: /opt/airflow/repo/demo/demo.db
+      DQ_END_DATE: "2026-03-31"
+      # DQ_ALERT_WEBHOOK_URL: https://your-chat-webhook
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./dq:/opt/airflow/repo/dq
+      - ./config:/opt/airflow/repo/config
+      - ./demo:/opt/airflow/repo/demo

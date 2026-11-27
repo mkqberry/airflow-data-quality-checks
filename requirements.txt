@@ -1,0 +1,4 @@
+# dq/, demo/ and tests/ use only the Python 3.11 standard library.
+# The DAG is written for this Airflow version, which comes with the Docker
+# image in docker-compose.yaml and is not needed to run the tests:
+# apache-airflow==2.10.5

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.tmp/
+.env
+demo/*.db
+demo/*.json
+logs/
